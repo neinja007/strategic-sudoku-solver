@@ -145,14 +145,14 @@ const checkSudoku = (board: string[][]) => {
 	};
 };
 
-const loadSudokus = async () => {
-	const file = Bun.file('./big-data/sudoku.csv');
-	// const file = Bun.file('./dataset/sample.csv');
+const loadSudokus = async (endIndex: number) => {
+	// const file = Bun.file('./big-data/sudoku.csv');
+	const file = Bun.file('./dataset/sample.csv');
 	const contents = await file.text();
 
 	const sudokus = contents
 		.split('\n')
-		.slice(1)
+		.slice(0, endIndex + 1)
 		.map((s) => ({
 			problem: s
 				.split(',')[0]!
@@ -288,7 +288,7 @@ const solveBoard = (rawBoard: string[][]): false | string[][] => {
 
 let count = 0;
 
-for (const { problem, solution } of await loadSudokus()) {
+for (const { problem, solution } of await loadSudokus(2)) {
 	count++;
 	const solvedSudoku = solveBoard(problem);
 
@@ -298,6 +298,7 @@ for (const { problem, solution } of await loadSudokus()) {
 
 	if (solvedSudoku.join('') === solution.join('')) {
 		console.log('YES! Solved sudoku ' + count);
+		console.log(solution.join(''));
 	} else {
 		console.log('Wrong solution for sudoku ' + count);
 		prettyPrintSudoku(solvedSudoku);
