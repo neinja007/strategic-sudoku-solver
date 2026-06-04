@@ -305,3 +305,9 @@ for (const { problem, solution } of await loadSudokus(2)) {
 		prettyPrintSudoku(solution);
 	}
 }
+
+// prettyPrintSudoku(
+// 	'100007090030020008009600500005300900010080002600004000300000010040000007007000300'
+// 		.split('')
+// 		.map((c) => (c === '0' ? [] : [c]))
+// );
